@@ -1,0 +1,23 @@
+:root {
+  --sidebar-width: 220px;
+}
+.app-shell {
+  display:flex;
+  min-height:100vh;
+}
+.sidebar {
+  width: var(--sidebar-width);
+  background:#0b4bd6;
+  color:white;
+  padding:1rem;
+  .brand { font-weight:700; margin-bottom:1rem; }
+  nav a { color: rgba(255,255,255,0.9); text-decoration:none; display:block; padding:0.5rem 0; border-radius:6px; }
+}
+.main {
+  flex:1;
+  background:#f7fafc;
+  padding: 1rem 1.5rem;
+}
+@media (max-width: 720px) {
+  .sidebar { display:none; } /* simple collapse on mobile */
+}

@@ -1,0 +1,88 @@
+.page {
+  padding: 1.25rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+
+  h1 { margin: 0; font-size: 1.5rem; }
+
+  .controls { display:flex; align-items:center; .search {
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    min-width: 220px;
+  }}
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+
+  button {
+    background: transparent;
+    border: 1px solid #ddd;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  button.active {
+    background: #1f6feb;
+    color: white;
+    border-color: #1f6feb;
+  }
+}
+
+.content {
+  .status { padding: 1rem; color: #333; }
+  .status.error { color: #b00020; }
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+.pagination {
+  margin-top: 1rem;
+  display:flex;
+  gap: 0.25rem;
+  button { padding: 0.35rem 0.5rem; border-radius: 4px; border:1px solid #ddd; background:transparent;}
+  button.current { background:#f0f4ff; border-color:#c9d8ff;}
+}
+
+.modal-backdrop {
+  position: fixed;
+  left:0; right:0; top:0; bottom:0;
+  background: rgba(0,0,0,0.35);
+  z-index: 40;
+}
+.modal {
+  position: fixed;
+  right: 2rem;
+  top: 10%;
+  width: 360px;
+  background: white;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+  border-radius: 8px;
+  z-index: 50;
+  padding: 0.75rem;
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem; }
+  .modal-body { p { margin: 0.35rem 0; } }
+  .close { background: transparent; border: none; font-size: 1.1rem; cursor: pointer;}
+  .status-pill { padding: 0.15rem 0.5rem; border-radius: 999px; background:#eef2ff; font-size:0.9rem;}
+}

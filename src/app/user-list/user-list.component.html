@@ -1,0 +1,64 @@
+<div class="page">
+  <header class="topbar">
+    <h1>Users</h1>
+    <div class="controls">
+      <input
+        type="text"
+        placeholder="Search by name or username..."
+        [(ngModel)]="searchQuery"
+        (ngModelChange)="onSearchChange()"
+        class="search"
+      />
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button (click)="setTab('All')" [class.active]="activeTab==='All'">All</button>
+    <button (click)="setTab('Active')" [class.active]="activeTab==='Active'">Active</button>
+    <button (click)="setTab('In-Active')" [class.active]="activeTab==='In-Active'">In-Active</button>
+  </nav>
+
+  <section class="content">
+    <div *ngIf="loading" class="status">Loading users…</div>
+    <div *ngIf="error" class="status error">{{ error }}</div>
+
+    <div *ngIf="!loading && !error && filtered.length === 0" class="status">No users found.</div>
+
+    <div class="grid">
+      <app-user-card
+        *ngFor="let user of pagedUsers"
+        [user]="user"
+        (view)="openDetail($event)">
+      </app-user-card>
+    </div>
+
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button (click)="goToPage(page-1)" [disabled]="page===1">&lt;</button>
+      <button
+        *ngFor="let p of [].constructor(totalPages); let i = index"
+        (click)="goToPage(i+1)"
+        [class.current]="page===i+1"
+      >
+        {{ i+1 }}
+      </button>
+      <button (click)="goToPage(page+1)" [disabled]="page===totalPages">&gt;</button>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" *ngIf="selectedUser" (click)="closeDetail()"></div>
+  <aside class="modal" *ngIf="selectedUser">
+    <header>
+      <h2>{{ selectedUser.name }}</h2>
+      <button class="close" (click)="closeDetail()">✕</button>
+    </header>
+    <div class="modal-body">
+      <p><strong>Username:</strong> {{ selectedUser.username }}</p>
+      <p><strong>Email:</strong> {{ selectedUser.email }}</p>
+      <p><strong>Phone:</strong> {{ selectedUser.phone }}</p>
+      <p><strong>Company:</strong> {{ selectedUser.company?.name }}</p>
+      <p><strong>Website:</strong> {{ selectedUser.website }}</p>
+      <p><strong>Address:</strong> {{ selectedUser.address?.street }}, {{ selectedUser.address?.city }}</p>
+      <p><strong>Status:</strong> <span class="status-pill">{{ selectedUser.status }}</span></p>
+    </div>
+  </aside>
+</div>
